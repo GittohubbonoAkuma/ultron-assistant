@@ -1,0 +1,16 @@
+[project]
+name = "jarvis"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "claude-agent-sdk>=0.2.205",
+    "faster-whisper>=1.2.1",
+    "kokoro-onnx>=0.6.1",
+    "pocket-tts==4.0.1",
+    "pillow>=13.0.0",
+    "pyautogui>=0.9.54",
+    "pywebview>=6.2.1",
+    "sounddevice>=0.5.6",
+    "uiautomation>=2.0.29",
+]
+

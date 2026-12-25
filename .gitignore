@@ -1,0 +1,14 @@
+# private: sign-in, chats, recordings, notes and habits stay on this PC
+account/
+voice/
+theme/
+notes.md
+model.txt
+voice.json
+webmail.txt
+sites.json
+*.log
+.env*
+# made by tools
+.venv/
+__pycache__/
