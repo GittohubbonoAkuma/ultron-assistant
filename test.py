@@ -17,6 +17,9 @@ assert "enter" not in d.SAFE_KEYS and "win+r" not in d.SAFE_KEYS and "ctrl+enter
 assert d.normal_keys("Shift + Tab") == "shift+tab"
 assert d.file_needs_yes("a.exe") and d.file_needs_yes("a.PS1") and d.file_needs_yes("a") and not d.file_needs_yes("a.pdf")
 
+assert d.typing_risk(" ", "ButtonControl") and d.typing_risk("hi\r", "EditControl") and d.typing_risk("a\n", "EditControl")
+assert d.typing_risk("see you at five", "EditControl") is None
+
 # web addresses
 sites = ["mail.example.edu", "google.com"]
 assert d.known_site("https://mail.example.edu/x", sites) and d.known_site("https://www.google.com", sites)

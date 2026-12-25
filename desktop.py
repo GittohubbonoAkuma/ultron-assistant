@@ -56,6 +56,8 @@ CLICKABLE = {"ButtonControl", "HyperlinkControl", "MenuItemControl", "TabItemCon
              "RadioButtonControl", "ComboBoxControl", "EditControl", "ListItemControl", "TreeItemControl",
              "SplitButtonControl", "DataItemControl"}
 
+PRESSABLE = {"ButtonControl", "SplitButtonControl", "HyperlinkControl", "MenuItemControl", "CheckBoxControl", "RadioButtonControl"}
+
 
 # ---------- decisions (no side effects, covered by test.py) ----------
 
@@ -82,6 +84,15 @@ def web_url(url):
     if parts.scheme not in ("http", "https") or not parts.hostname or parts.username:
         raise ValueError("Only normal web addresses can be opened.")
     return url.replace('"', "%22").replace(" ", "%20")  # it becomes one quoted command-line argument
+
+
+def typing_risk(text, kind):
+    """Why this typing needs a yes, or None. On a button a space is a click, and a line break can send or run things."""
+    if kind in PRESSABLE:
+        return "A button or link is selected, so typing could press it."
+    if any(ord(char) < 32 for char in text):
+        return "It has line breaks or tabs, which can send or run things."
+    return None
 
 
 def normal_keys(keys):
@@ -336,13 +347,14 @@ class Desktop:
 
     def type_text(self, text):
         self._front()
-        if "\n" in text:  # a new line can send a chat message or run a command
-            self.need("Can I type this? It has line breaks, which can send or run things.", text)
-        self._front()
         focused = auto.GetFocusedControl()
+        if risk := typing_risk(text, focused.ControlTypeName if focused is not None else ""):
+            self.need(f"Can I type this? {risk}", text)
+            self._front()
+            focused = auto.GetFocusedControl()
         if focused is not None and getattr(focused, "IsPassword", False):
             raise PermissionError("That is a password box. Ask the user to type it themselves.")
-        for part in re.split(r"(\n)", text):
+        for part in re.split(r"(\n)", text.replace("\r\n", "\n").replace("\r", "\n")):
             if part == "\n":
                 pyautogui.press("enter")
             else:

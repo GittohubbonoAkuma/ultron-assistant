@@ -1,5 +1,7 @@
 # Ultron
 
+![A ball of dark metal shards with red light between them](pictures/core.jpg)
+
 A voice assistant for Windows 11. Say "Ultron, ..." and it opens apps, reads what is on the screen, goes through your
 webmail, finds files and answers questions. You can interrupt it by talking.
 
@@ -12,6 +14,14 @@ A personal learning project, not a finished product. It is a fan project, not co
 - Replaces the desktop and the taskbar with its own screen while it runs. **Exit** brings the taskbar back.
 - Thinks with Claude, through its own sign-in. Say "switch to Opus" (or Sonnet, Haiku, Fable) to change the model.
 - Speaks with Kokoro, on your PC. `tune.py` changes the voice.
+
+![A small red orb beside the mouse, with the answer in a speech bubble](pictures/orb.png)
+
+*The orb beside the mouse. The page is an example.*
+
+![The Ultron desktop, with apps in a circle and the conversation below](pictures/desktop.jpg)
+
+*The desktop as it starts, with the core still forming. The contents are examples.*
 
 ## Set up
 
@@ -40,3 +50,7 @@ It is heavy: about 2 GB of memory, and a lot of processor time while it talks.
 
 There is optional support for a cloned voice with [Pocket TTS](https://github.com/kyutai-labs/pocket-tts). No voice and
 no cloning model are included. Only clone your own voice, or that of someone who agreed to it.
+
+## License
+
+[MIT](LICENSE), for the code and pictures in this repo. The models and packages it uses have their own licenses.
